@@ -1,0 +1,24 @@
+{
+  "name": "Cinemora - Global Independent & AI Cinema",
+  "short_name": "Cinemora",
+  "description": "Where Your Film Deserves a Screen. 100% Free Independent and AI Cinema Streaming.",
+  "start_url": "app.html",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0A0A0F",
+  "theme_color": "#D4AF37",
+  "icons": [
+    {
+      "src": "assets/favicon.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "assets/favicon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

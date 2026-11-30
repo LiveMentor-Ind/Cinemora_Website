@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cinemora | Where Your Film Deserves a Screen - Global Independent & AI Cinema</title>
+  <meta name="description" content="Cinemora is the premier cinema ecosystem for independent and AI filmmakers. 100% free streaming powered by decentralized Google Drive, 120 FPS gestures, and digital collectible passes.">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+
+  <!-- Search Engine Crawling & Canonical -->
+  <link rel="canonical" href="https://cinemora-in.netlify.app/">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="keywords" content="Cinemora, Cinemora app, Tusharavind Sonti, P Shashank, Cinemora founders, Cinemora founder, independent cinema, short films, AI filmmakers, streaming app, Google Drive streaming, cinema app">
+  <meta name="author" content="Tusharavind Sonti, P Shashank">
+
+  <!-- OpenGraph / Social Metadata -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://cinemora-in.netlify.app/">
+  <meta property="og:title" content="Cinemora | Where Your Film Deserves a Screen">
+  <meta property="og:description" content="Pure Storytelling. Stream and showcase independent and AI cinema directly from Google Drive. Founded by Tusharavind Sonti and P Shashank.">
+  <meta property="og:image" content="https://cinemora-in.netlify.app/assets/horizontal_logo.png">
+
+  <!-- Twitter Card Metadata -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Cinemora | Where Your Film Deserves a Screen">
+  <meta name="twitter:description" content="Global Independent & AI Cinema Ecosystem founded by Tusharavind Sonti & P Shashank.">
+  <meta name="twitter:image" content="https://cinemora-in.netlify.app/assets/horizontal_logo.png">
+
+  <!-- Schema.org Knowledge Graph Structured Data (Google Rich Results & Founder Cards) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://cinemora-in.netlify.app/#organization",
+        "name": "Cinemora",
+        "url": "https://cinemora-in.netlify.app/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://cinemora-in.netlify.app/assets/horizontal_logo.png",
+          "caption": "Cinemora"
+        },
+        "description": "Global independent and AI cinema ecosystem engineered for storytellers to stream directly from Google Drive.",
+        "founder": [
+          {
+            "@type": "Person",
+            "name": "Tusharavind Sonti",
+            "jobTitle": "Founder & Chief Architect",
+            "image": "https://cinemora-in.netlify.app/assets/founder_tusharavind.jpg",
+            "description": "Founder and Chief Architect of Cinemora, engineering the decentralized cinema platform for independent and AI filmmakers."
+          },
+          {
+            "@type": "Person",
+            "name": "P Shashank",
+            "jobTitle": "Co-Founder & Head of Operations",
+            "image": "https://cinemora-in.netlify.app/assets/cofounder_shashank.jpg",
+            "description": "Co-Founder and Head of Operations of Cinemora, leading operational expansion, filmmaker relations, and strategic growth."
+          }
+        ]
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://cinemora-in.netlify.app/#app",
+        "name": "Cinemora",
+        "operatingSystem": "Android",
+        "applicationCategory": "EntertainmentApplication",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "INR"
+        },
+        "description": "The premier cinema ecosystem for independent and AI filmmakers with 100% free streaming and Google Drive playback.",
+        "author": {
+          "@id": "https://cinemora-in.netlify.app/#organization"
+        }
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://cinemora-in.netlify.app/#website",
+        "url": "https://cinemora-in.netlify.app/",
+        "name": "Cinemora",
+        "description": "Where Your Film Deserves a Screen - Global Independent & AI Cinema",
+        "publisher": {
+          "@id": "https://cinemora-in.netlify.app/#organization"
+        }
+      }
+    ]
+  }
+  </script>
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-Z45525RLJC"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-Z45525RLJC');
+  </script>
+
+  <!-- Progressive Web App & iOS Meta Tags -->
+  <link rel="manifest" href="manifest.json">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Cinemora">
+  <link rel="apple-touch-icon" href="assets/favicon.png">
+  <meta name="theme-color" content="#D4AF37">
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Ambient Cinematic Sapphire Atmosphere -->
+  <div class="ambient-glow">
+    <div class="glow-orb glow-orb-1"></div>
+    <div class="glow-orb glow-orb-2"></div>
+    <div class="glow-orb glow-orb-competition"></div>
+  </div>
+
+  <!-- Navigation Bar (Pristine Apple/Google Style Fixed Header) -->
+  <nav class="navbar" id="navbar">
+    <div class="container nav-container">
+      <a href="#" class="brand-logo" aria-label="Cinemora Home">
+        <img src="assets/horizontal_logo.png" alt="Cinemora Logo">
+      </a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="competition.html" class="nav-competition-link">&#127942; Competition 2026</a></li>
+        <li><a href="#player">Player</a></li>
+        <li><a href="#experience">App Experience</a></li>
+        <li><a href="#shareables">Premiere Passes</a></li>
+        <li><a href="#innovations">Innovations</a></li>
+        <li><a href="#studio">Creator Studio</a></li>
+        <li><a href="#founder">Leadership</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="Cinemora.apk" download="Cinemora.apk" class="btn btn-primary btn-sm btn-download-apk">
+          <span>&#8595;</span> Download APK
+        </a>
+        <button class="nav-hamburger" id="navHamburger" aria-label="Toggle Navigation">&#x2630;</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Competition Announcement Sub-Bar (Positioned Cleanly Below Navbar) -->
+  <div class="sub-navbar-banner">
+    <div class="container announcement-inner">
+      <span class="announcement-badge">&#127942; COMPETITION 2026</span>
+      <span class="announcement-text">CINEMORA GLOBAL SHORT FILM COMPETITION 2026 &mdash; Registrations Open Worldwide!</span>
+      <a href="competition.html" class="announcement-link">Explore &amp; Register &rarr;</a>
+    </div>
+  </div>
+
+  <!-- Hero Section -->
+  <header class="hero-section">
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <div class="hero-slogan-pill">
+          <span>&#9889;</span> Global Independent Cinema &bull; 100% Free For All
+        </div>
+        <h1 class="hero-title">
+          Where Your Film <br>
+          <span class="text-blue-gradient">Deserves a Screen</span>
+        </h1>
+        <p class="hero-subtitle">
+          The next-generation cinema ecosystem engineered for independent creators, AI animators, and film buffs. Stream high-bitrate productions straight from Google Drive with zero hosting fees, 120 FPS gesture controls, and hardware DRM protection.
+        </p>
+
+        <div class="hero-cta-group">
+          <a href="Cinemora.apk" download="Cinemora.apk" class="btn btn-primary btn-lg btn-download-apk">
+            <span>&#128229;</span> Download Cinemora APK
+          </a>
+          <a href="#player" class="btn btn-secondary btn-lg">
+            <span>&#127916;</span> See Cinema Player
+          </a>
+          <a href="competition.html" class="btn btn-outline-blue btn-lg btn-pulse">
+            <span>&#127942;</span> Competition 2026
+          </a>
+        </div>
+
+        <div class="apk-info-strip">
+          <span>&#10003; Android 8.0 to 15+</span>
+          <span>&bull;</span>
+          <span>&#10003; 29 MB Lightweight</span>
+          <span>&bull;</span>
+          <span>&#10003; 100% Free Forever</span>
+          <span>&bull;</span>
+          <span class="download-counter-pill"><span class="live-pulse-dot"></span> <strong class="live-download-count">15</strong> Downloads</span>
+        </div>
+      </div>
+
+      <!-- Real App Splash Screen in Device Frame -->
+      <div class="phone-mockup-wrapper">
+        <div class="device-frame-portrait">
+          <div class="device-island"></div>
+          <img src="assets/screenshots/home_screen.jpg" alt="Cinemora Official Home Cinema Screen - Festival Spotlight" class="device-screenshot">
+        </div>
+      </div>
+    </div>
+  </header>
+
+  
+  <!-- Official Global Competition 2026 Announcement Banner -->
+  <section class="container" style="position: relative; z-index: 10;">
+    <div class="home-competition-card">
+      <div class="home-comp-grid">
+        <div>
+          <div class="home-comp-badge">&#127942; Official Worldwide Competition</div>
+          <h2 class="home-comp-title">
+            CINEMORA GLOBAL <br>
+            <span class="text-blue-gradient">SHORT FILM COMPETITION 2026</span>
+          </h2>
+          <p class="home-comp-desc">
+            &ldquo;Your Film. Your Audience. Your Screen.&rdquo; Free registration is now open to all filmmakers, student directors, and AI animators worldwide. Showcase your original work, expand your followers, earn official participation certificates, and compete for surprise cash prizes.
+          </p>
+          <div class="home-comp-meta">
+            <span>&#128197; <strong>Registrations &amp; Film Uploads:</strong> Oct 7 &ndash; Dec 5, 2026</span>
+            <span>&bull;</span>
+            <span>&#127942; <strong>Official Judging Day:</strong> March 31, 2027</span>
+            <span>&bull;</span>
+            <span>&#128176; <strong>Fee:</strong> 100% Free Entry</span>
+          </div>
+          <div class="home-comp-actions">
+            <a href="competition.html" class="btn btn-primary btn-lg btn-shimmer">
+              <span>&#127942;</span> View Competition Details &amp; Register
+            </a>
+            <a href="https://drive.google.com/file/d/1L1LNfOL8dSp7VTa465JbHnlR_A6s6O9R/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-lg">
+              <span>&#128213;</span> Download Brochure (PDF)
+            </a>
+          </div>
+        </div>
+        <div style="text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center;">
+          <div style="background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(0, 210, 255, 0.3); border-radius: var(--radius-lg); padding: 22px; width: 100%; max-width: 280px; box-shadow: 0 12px 30px rgba(0,0,0,0.5);">
+            <div style="font-size: 0.8rem; font-weight: 800; color: #00D2FF; letter-spacing: 0.06em; margin-bottom: 10px; text-transform: uppercase;">
+              &#128241; Quick Mobile Entry
+            </div>
+            <img src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&amp;data=https%3A%2F%2Fdocs.google.com%2Fforms%2Fd%2Fe%2F1FAIpQLScpQE_wjqsdGpa49n4xkpgQEXgfX6JjCv9O_aGvIvSf8xtWSQ%2Fviewform%3Fusp%3Dsharing%26ouid%3D111671824076654129668" alt="Competition Registration QR Code" style="width: 170px; height: 170px; border-radius: 8px; background: white; padding: 6px; margin-bottom: 10px;">
+            <div style="font-size: 0.74rem; color: var(--text-silver);">
+              Scan with phone to open Google Form
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 1. Real App Cinema Player Showcase -->
+  <section id="player" style="background: rgba(6, 8, 14, 0.7);">
+    <div class="container">
+      <div class="section-badge blue">Cinema Player Experience</div>
+      <h2 class="section-title">Ultra-Fluid Landscape Playback</h2>
+      <p class="section-desc">
+        Captured directly from the active Android build: witness high-bitrate streaming of <em>"Power Of Vande Mataram"</em> directed by <strong>Tusharavind Sonti</strong>, featuring responsive 10s seek controls, custom scrub track, and 120Hz display lock.
+      </p>
+
+      <div class="showcase-display-grid">
+        <!-- Landscape Screenshot Frame -->
+        <div class="player-landscape-frame">
+          <img src="assets/screenshots/player_landscape.jpg" alt="Cinemora Landscape Player - Power Of Vande Mataram Directed by Tusharavind Sonti">
+        </div>
+
+        <!-- Highlights of the Player -->
+        <div style="display: flex; flex-direction: column; gap: 20px;">
+          <div class="bento-card" style="padding: 24px;">
+            <div style="font-size: 1.15rem; font-weight: 700; color: #fff; margin-bottom: 6px;">
+              &#9654; 10s Precision Seek Controls
+            </div>
+            <p style="font-size: 0.9rem; color: var(--text-silver);">
+              Double-tap or tap dedicated rewind and fast-forward buttons to jump through dialogue and action sequences without buffer lag.
+            </p>
+          </div>
+
+          <div class="bento-card" style="padding: 24px;">
+            <div style="font-size: 1.15rem; font-weight: 700; color: #fff; margin-bottom: 6px;">
+              &#128274; FLAG_SECURE Anti-Piracy DRM
+            </div>
+            <p style="font-size: 0.9rem; color: var(--text-silver);">
+              Secures creator productions at the Android hardware compositor layer, blocking unauthorized screen recording and stream scraping.
+            </p>
+          </div>
+
+          <div class="bento-card" style="padding: 24px;">
+            <div style="font-size: 1.15rem; font-weight: 700; color: #fff; margin-bottom: 6px;">
+              &#9889; 120 FPS Hardware Refresh Sync
+            </div>
+            <p style="font-size: 0.9rem; color: var(--text-silver);">
+              Locks display refresh rate to 120Hz/90Hz on supported hardware, ensuring cinema animations remain buttery smooth at all times.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Real App Experience Showcase (5 Live Mobile App Screens) -->
+  <section id="experience">
+    <div class="container">
+      <div class="section-badge blue">Live Mobile Application Tour</div>
+      <h2 class="section-title">Every Screen Engineered for Cinema</h2>
+      <p class="section-desc">
+        Captured directly from active builds of the Cinemora Android application. Experience high-bitrate streaming, instant multi-genre discovery, creator studio telemetry, and verified content age classification.
+      </p>
+
+      <!-- Interactive Stage Tabs -->
+      <div class="screen-tabs-wrapper">
+        <div class="screen-tabs-nav" role="tablist" aria-label="Cinemora Mobile Screen Showcase">
+          <button class="screen-tab-btn active" data-screen-index="0" role="tab" aria-selected="true">
+            <span class="tab-dot"></span>
+            <span>🎬 Home Cinema</span>
+          </button>
+          <button class="screen-tab-btn" data-screen-index="1" role="tab" aria-selected="false">
+            <span class="tab-dot"></span>
+            <span>🔍 Discover &amp; 24 Genres</span>
+          </button>
+          <button class="screen-tab-btn" data-screen-index="2" role="tab" aria-selected="false">
+            <span class="tab-dot"></span>
+            <span>📊 Creator Studio</span>
+          </button>
+          <button class="screen-tab-btn" data-screen-index="3" role="tab" aria-selected="false">
+            <span class="tab-dot"></span>
+            <span>📝 Submit Film &amp; Rating</span>
+          </button>
+          <button class="screen-tab-btn" data-screen-index="4" role="tab" aria-selected="false">
+            <span class="tab-dot"></span>
+            <span>👤 Filmmaker Pass</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Interactive Screen Showcase Stage -->
+      <div class="interactive-stage-card" id="interactiveStageCard">
+        <div class="stage-grid">
+          <!-- Mobile Device Mockup Frame -->
+          <div class="stage-phone-col">
+            <div class="stage-phone-frame">
+              <div class="stage-island"></div>
+              <img id="stagePhoneImg" src="assets/screenshots/home_screen.jpg" alt="Cinemora App Screen - Home Cinema & Festival Spotlight" class="stage-phone-img">
+            </div>
+          </div>
+
+          <!-- Screen Feature Breakdown & Live Telemetry -->
+          <div class="stage-details-col">
+            <div class="stage-badge-row">
+              <span class="stage-index-badge" id="stageIndexBadge">01 / Home Screen</span>
+              <span class="stage-status-badge" id="stageStatusBadge">Live on Android</span>
+            </div>
+
+            <h3 class="stage-title" id="stageTitle">Home Cinema &amp; Festival Spotlight</h3>
+            <p class="stage-lead" id="stageLead">
+              The front gate of CineMora. High-impact marquee spotlight showcasing festival selections with instant play, transparent metadata, and a dedicated cinematic sanctuary.
+            </p>
+
+            <div class="stage-feature-grid" id="stageFeatureGrid">
+              <div class="stage-feature-item">
+                <h5>✨ Festival Spotlight Marquee</h5>
+                <p>Full-bleed hero banner featuring verified releases like 'Nationalism In India Part 1' with one-tap Watch &amp; Details actions.</p>
+              </div>
+              <div class="stage-feature-item">
+                <h5>⚡ 100% Free For All</h5>
+                <p>Decentralized cloud streaming for independent filmmakers with direct playback from Google Drive masters.</p>
+              </div>
+              <div class="stage-feature-item">
+                <h5>🎞️ Trending Now Carousel</h5>
+                <p>Fluid horizontal browsing of trending community releases with instant view-counts and runtime badges.</p>
+              </div>
+              <div class="stage-feature-item">
+                <h5>📱 Cinema-First Navigation</h5>
+                <p>Ergonomic bottom navigation for seamless one-thumb switching between Home, Discover, Studio, and Profile.</p>
+              </div>
+            </div>
+
+            <div class="stage-telemetry-strip" id="stageTelemetryStrip">
+              <span class="stage-telemetry-tag"><span style="color: var(--blue-electric); font-weight: bold;">&bull;</span> Festival Spotlight</span>
+              <span class="stage-telemetry-tag"><span style="color: var(--blue-electric); font-weight: bold;">&bull;</span> 100% Free</span>
+              <span class="stage-telemetry-tag"><span style="color: var(--blue-electric); font-weight: bold;">&bull;</span> 120 FPS Fluidity</span>
+              <span class="stage-telemetry-tag"><span style="color: var(--blue-electric); font-weight: bold;">&bull;</span> Google Drive Engine</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Panoramic 5-Screen Visual Gallery -->
+      <div class="panoramic-section-header">
+        <div class="section-badge">Panoramic Architecture</div>
+        <h3>The Complete CineMora Mobile Interface</h3>
+        <p>Click any screen below to inspect its features and live telemetry in the interactive stage above.</p>
+      </div>
+
+      <div class="screens-panoramic-grid">
+        <!-- 01 Home Screen -->
+        <div class="pano-card" data-screen-index="0" title="Click to view Home Cinema in Interactive Stage">
+          <div class="pano-card-badge">01 &bull; HOME</div>
+          <div class="pano-card-frame">
+            <img src="assets/screenshots/home_screen.jpg" alt="Cinemora Home Cinema Screen">
+          </div>
+          <div class="pano-card-info">
+            <h4>Home Cinema</h4>
+            <p>Festival Spotlight marquee with instant playback and trending community releases.</p>
+            <div class="pano-card-tags">
+              <span class="pano-card-tag">Spotlight</span>
+              <span class="pano-card-tag">100% Free</span>
+              <span class="pano-card-tag">Trending</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 02 Discover Screen -->
+        <div class="pano-card" data-screen-index="1" title="Click to view Discover in Interactive Stage">
+          <div class="pano-card-badge">02 &bull; DISCOVER</div>
+          <div class="pano-card-frame">
+            <img src="assets/screenshots/discover_screen.jpg" alt="Cinemora Discover Cinema Screen">
+          </div>
+          <div class="pano-card-info">
+            <h4>Discover Cinema</h4>
+            <p>Sub-millisecond search across 24 distinct genres and 5 sorting algorithms.</p>
+            <div class="pano-card-tags">
+              <span class="pano-card-tag">24 Genres</span>
+              <span class="pano-card-tag">5 Sort Tabs</span>
+              <span class="pano-card-tag">Live Query</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 03 Creator Studio -->
+        <div class="pano-card" data-screen-index="2" title="Click to view Creator Studio in Interactive Stage">
+          <div class="pano-card-badge">03 &bull; STUDIO</div>
+          <div class="pano-card-frame">
+            <img src="assets/screenshots/creator_studio_updated.jpg" alt="Cinemora Creator Studio Screen">
+          </div>
+          <div class="pano-card-info">
+            <h4>Creator Studio</h4>
+            <p>Direct film submission, Spotlight requests, intro downloads, and director tier progress.</p>
+            <div class="pano-card-tags">
+              <span class="pano-card-tag">+ Submit</span>
+              <span class="pano-card-tag">Telemetry</span>
+              <span class="pano-card-tag">Tiers</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 04 Submit Film -->
+        <div class="pano-card" data-screen-index="3" title="Click to view Submit Film in Interactive Stage">
+          <div class="pano-card-badge">04 &bull; SUBMISSION</div>
+          <div class="pano-card-frame">
+            <img src="assets/screenshots/submit_film_updated.jpg" alt="Cinemora Submit Film Screen">
+          </div>
+          <div class="pano-card-info">
+            <h4>Submit &amp; Age Rating</h4>
+            <p>Standardized form with AI-Assisted toggles and 5-tier age classification (U to A).</p>
+            <div class="pano-card-tags">
+              <span class="pano-card-tag">5 Ratings</span>
+              <span class="pano-card-tag">AI Toggle</span>
+              <span class="pano-card-tag">Drive URL</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 05 Profile & Pass -->
+        <div class="pano-card" data-screen-index="4" title="Click to view Profile & Pass in Interactive Stage">
+          <div class="pano-card-badge">05 &bull; PROFILE</div>
+          <div class="pano-card-frame">
+            <img src="assets/screenshots/profile_screen.jpg" alt="Cinemora Filmmaker Profile Screen">
+          </div>
+          <div class="pano-card-info">
+            <h4>Filmmaker Profile</h4>
+            <p>Verified creator badges, engagement statistics, and one-tap Filmmaker Pass sharing.</p>
+            <div class="pano-card-tags">
+              <span class="pano-card-tag">Filmmaker Pass</span>
+              <span class="pano-card-tag">Verified</span>
+              <span class="pano-card-tag">Portfolio</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Official Shareables: Film Premiere Ticket & Filmmaker Pass -->
+  <section id="shareables" style="background: rgba(6, 8, 14, 0.7);">
+    <div class="container">
+      <div class="section-badge blue">Collectible Memorabilia</div>
+      <h2 class="section-title">Official Premiere Tickets &amp; Filmmaker Passes</h2>
+      <p class="section-desc">
+        Every creator and film release in Cinemora generates genuine, high-resolution collectible passes ready to be shared with cinephiles worldwide.
+      </p>
+
+      <div class="shareables-grid">
+        <!-- Official Film Premiere Ticket -->
+        <div class="shareable-card">
+          <img src="assets/screenshots/official_premiere_ticket.jpg" alt="Cinemora Official Film Premiere Ticket - The Rise Of Nationalism In Europe">
+          <div class="shareable-meta">
+            <h4>Official Film Premiere Ticket</h4>
+            <p>Featuring <em>"The Rise Of Nationalism In Europe"</em> directed by <strong>Tusharavind Sonti</strong> &bull; Documentary &bull; 13m 02s</p>
+          </div>
+        </div>
+
+        <!-- Official Filmmaker Pass -->
+        <div class="shareable-card">
+          <img src="assets/screenshots/official_filmmaker_pass.jpg" alt="Cinemora Official Filmmaker Pass - Tusharavind Sonti">
+          <div class="shareable-meta">
+            <h4>Official Filmmaker VIP Pass</h4>
+            <p>Verified Creator Credentials for <strong>Tusharavind Sonti</strong> &bull; Indie Filmmaker &bull; Unlimited Streaming Access</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Social Media Viral Share Banner -->
+      <div class="instagram-viral-banner">
+        <div class="viral-text" style="max-width: 100%;">
+          <div style="font-size: 0.8rem; color: var(--blue-electric); font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 6px;">
+            Social Media Community Spotlight
+          </div>
+          <h3>Share on Social Media &bull; Yours Will Be Next!</h3>
+          <p>
+            Generate your official Premiere Ticket or Filmmaker Pass right inside Cinemora. Share it across your favorite social media platforms, tag <strong>@CinemoraApp</strong>, and your production could be chosen for our next global marquee spotlight!
+          </p>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px;">
+            <span class="tag-badge">#Cinemora</span>
+            <span class="tag-badge">#YoursWillBeNext</span>
+            <span class="tag-badge">#WhereYourFilmDeservesAScreen</span>
+            <span class="tag-badge">#IndieCinema</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Platform Innovations (Bento Grid) -->
+  <section id="innovations">
+    <div class="container">
+      <div class="section-badge">Platform Innovations</div>
+      <h2 class="section-title">Engineered from the Silicon Up</h2>
+      <p class="section-desc">
+        No corporate bloat. No subscription paywalls. Cinemora bridges the gap between independent storytellers and global cinema lovers.
+      </p>
+
+      <div class="bento-grid">
+        <!-- Bento 1: Google Drive Engine (Col 8) -->
+        <div class="bento-card col-8">
+          <div>
+            <div class="bento-icon">&#9729;</div>
+            <h3 class="bento-title">Zero-Cost Google Drive Stream Engine</h3>
+            <p class="bento-desc">
+              Filmmakers don't pay thousands in monthly AWS or cloud video bandwidth bills. Simply drop your 4K or 1080p master file into Google Drive with public viewing enabled. Cinemora's multi-threaded chunk resolver streams high-bitrate video directly with ultra-low latency.
+            </p>
+          </div>
+          <div class="bento-visual">
+            <div style="display: flex; align-items: center; justify-content: space-between; font-family: var(--font-mono); font-size: 0.8rem; color: var(--blue-electric);">
+              <span>&gt; RESOLVER: Multi-Threaded Chunk Streamer</span>
+              <span style="color: #fff;">0 BANDWIDTH BILLS</span>
+            </div>
+            <div style="font-size: 0.75rem; color: var(--text-muted); margin-top: 8px;">
+              Supports MP4, MKV, and WebM high-bitrate streams without re-encoding quality degradation.
+            </div>
+          </div>
+        </div>
+
+        <!-- Bento 2: Pure Cinema Experience (Col 4) -->
+        <div class="bento-card col-4">
+          <div>
+            <div class="bento-icon">&#127916;</div>
+            <h3 class="bento-title">Pure Cinema Experience</h3>
+            <p class="bento-desc">
+              Designed from the ground up for film lovers. Clean cinematic presentation, curated indie catalogs, and high-fidelity sound.
+            </p>
+          </div>
+          <div class="bento-visual" style="text-align: center; color: var(--gold-amber); font-weight: 700;">
+            100% Creator-First Cinema
+          </div>
+        </div>
+
+        <!-- Bento 3: AI Cinema Support (Col 4) -->
+        <div class="bento-card col-4">
+          <div>
+            <div class="bento-icon">&#129302;</div>
+            <h3 class="bento-title">First-Class AI Cinema</h3>
+            <p class="bento-desc">
+              Dedicated indexing for AI-generated visuals, neural characters, and hybrid generative pipelines with transparent category tags.
+            </p>
+          </div>
+        </div>
+
+        <!-- Bento 4: 120 FPS Fluidity (Col 4) -->
+        <div class="bento-card col-4">
+          <div>
+            <div class="bento-icon">&#9889;</div>
+            <h3 class="bento-title">120 FPS High-Refresh Engine</h3>
+            <p class="bento-desc">
+              Hardware-accelerated touch gestures, double-tap seeks, and edge swipe controls optimized for flagship high-refresh displays.
+            </p>
+          </div>
+        </div>
+
+        <!-- Bento 5: Personalized Broadcasts (Col 4) -->
+        <div class="bento-card col-4">
+          <div>
+            <div class="bento-icon">&#128227;</div>
+            <h3 class="bento-title">Smart Global Broadcasts</h3>
+            <p class="bento-desc">
+              Targeted system broadcasts distinguish between creators debuting new films and audiences discovering fresh premieres.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Creator Studio & Mandatory Intro Video -->
+  <section id="studio" style="background: rgba(6, 8, 14, 0.7);">
+    <div class="container">
+      <div class="section-badge blue">Creator Ecosystem</div>
+      <h2 class="section-title">Create, Connect, Be Seen</h2>
+      <p class="section-desc">
+        Empowering visionary filmmakers and AI animators to distribute directly to audiences worldwide with zero distribution gatekeepers.
+      </p>
+
+      <div class="showcase-display-grid">
+        <!-- Steps List -->
+        <div class="bento-card" style="padding: 36px;">
+          <h3 style="font-size: 1.35rem; font-weight: 800; margin-bottom: 20px;">4-Step Creator Onboarding</h3>
+          <div style="display: flex; flex-direction: column; gap: 18px;">
+            <div>
+              <strong style="color: var(--blue-electric);">1. Host Master on Google Drive</strong>
+              <p style="font-size: 0.88rem; color: var(--text-silver); margin-top: 4px;">
+                Export your film in MP4 or MKV up to 4K resolution. Upload to Google Drive with "Anyone with the link can view".
+              </p>
+            </div>
+            <div>
+              <strong style="color: var(--blue-electric);">2. Prepend Mandatory Cinemora Intro</strong>
+              <p style="font-size: 0.88rem; color: var(--text-silver); margin-top: 4px;">
+                As indicated in the Creator Studio: <em>"Must be added at 00:00 before uploading film"</em> to verify authenticity.
+              </p>
+            </div>
+            <div>
+              <strong style="color: var(--blue-electric);">3. Submit Details &amp; AI Tags</strong>
+              <p style="font-size: 0.88rem; color: var(--text-silver); margin-top: 4px;">
+                Enter your title, synopsis, genre, age rating, and toggle AI-Assisted production if applicable.
+              </p>
+            </div>
+            <div>
+              <strong style="color: var(--blue-electric);">4. Unlock Director Tiers</strong>
+              <p style="font-size: 0.88rem; color: var(--text-silver); margin-top: 4px;">
+                Advance from Indie Filmmaker to Rising Talent and Master Director as your viewership grows.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mandatory Intro Video Download Card -->
+        <div class="bento-card" style="padding: 36px; border-color: var(--blue-border);">
+          <div style="display: flex; align-items: center; gap: 16px; margin-bottom: 18px;">
+            <div class="bento-icon" style="margin-bottom: 0;">&#127916;</div>
+            <div>
+              <h4 style="font-size: 1.25rem; font-weight: 800; color: #fff;">Mandatory Creator Intro Video</h4>
+              <div style="font-size: 0.8rem; color: var(--blue-electric);">Official 1080p Master Video</div>
+            </div>
+          </div>
+          <p style="font-size: 0.92rem; color: var(--text-silver); line-height: 1.6; margin-bottom: 24px;">
+            Cinemora standard requires appending this 3-second official motion intro at 00:00 before uploading to Google Drive. Click below to download the master file directly from Google Drive:
+          </p>
+          <a href="https://drive.google.com/file/d/1vrGaVIbb7wstXt5hzVyiXEQ9DR5qU-ph/view?usp=drive_link" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="width: 100%; text-align: center;">
+            <span>&#128229;</span> Download 1080p Master Intro
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- 7. Leadership & Founders Spotlight Section -->
+  <section id="founder" class="founder-section">
+    <div class="container">
+      <div class="section-badge">Leadership &amp; Vision</div>
+      <h2 class="section-title">Meet the Founders</h2>
+      <p class="section-desc">
+        Driven by a passion for pure cinema and dedicated to giving every independent and AI storyteller a global screen.
+      </p>
+
+      <!-- Founder Card: Tusharavind Sonti -->
+      <div class="founder-card" style="margin-bottom: 40px; border-color: rgba(212, 175, 55, 0.4); box-shadow: 0 25px 60px rgba(0, 0, 0, 0.9), 0 0 40px rgba(212, 175, 55, 0.15);">
+        <div class="founder-visual">
+          <img src="assets/founder_tusharavind.jpg" alt="Founder Tusharavind Sonti" class="founder-avatar" style="border-color: #D4AF37; box-shadow: 0 0 35px rgba(212, 175, 55, 0.4);">
+          <h3 style="font-size: 1.45rem; font-weight: 800; color: #fff; margin-bottom: 4px;">Tusharavind Sonti</h3>
+          <span style="font-size: 0.88rem; color: #D4AF37; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;">
+            Founder &amp; Chief Architect
+          </span>
+          <div style="font-size: 0.82rem; color: var(--text-muted); margin-top: 6px; line-height: 1.4;">
+            Director of <em>"Power Of Vande Mataram"</em> &amp; <em>"The Rise Of Nationalism In Europe"</em>
+          </div>
+          <div style="margin-top: 14px; display: inline-flex; gap: 8px; align-items: center; background: rgba(212, 175, 55, 0.1); border: 1px solid rgba(212, 175, 55, 0.3); border-radius: 20px; padding: 4px 14px; font-size: 0.78rem; color: #E5C158; font-weight: 600;">
+            <span>★</span> Creative Direction &bull; Platform Engineering
+          </div>
+        </div>
+
+        <div class="founder-story">
+          <div class="founder-quote" style="border-left: 3px solid #D4AF37; padding-left: 18px; margin-left: 0;">
+            Every visionary filmmaker deserves a screen, and every audience deserves a story without interruption. Cinemora was built to put the purity of storytelling back into the hands of creators.
+          </div>
+          <p>
+            Traditional video streaming platforms and distribution networks have become crowded with algorithmic noise, aggressive corporate monetization, and insurmountable server bandwidth bills that stifle the very creators who breathe life into independent and AI cinema.
+          </p>
+          <p>
+            <strong>Tusharavind Sonti</strong> engineered Cinemora as the ultimate alternative: a sleek, ultra-fast cinema sanctuary where independent and AI creators stream directly from their own Google Drive at zero server cost, while audiences enjoy an uncompromising 120 FPS viewing experience with true cinematic quality.
+          </p>
+
+          <div class="founder-stats">
+            <div class="f-stat">
+              <h3 style="color: #D4AF37;">HD / 4K</h3>
+              <p>Cinematic Quality</p>
+            </div>
+            <div class="f-stat">
+              <h3 style="color: #D4AF37;">Zero Cost</h3>
+              <p>For Indie Creators</p>
+            </div>
+            <div class="f-stat">
+              <h3 style="color: #D4AF37;">120 FPS</h3>
+              <p>Fluid Playback</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Co-Founder Card: P Shashank -->
+      <div class="founder-card" style="border-color: rgba(0, 210, 255, 0.4); box-shadow: 0 25px 60px rgba(0, 0, 0, 0.9), 0 0 40px rgba(0, 210, 255, 0.15);">
+        <div class="founder-visual">
+          <img src="assets/cofounder_shashank.jpg" alt="Co-Founder P Shashank" class="founder-avatar" style="border-color: #00D2FF; box-shadow: 0 0 35px rgba(0, 210, 255, 0.4);">
+          <h3 style="font-size: 1.45rem; font-weight: 800; color: #fff; margin-bottom: 4px;">P Shashank</h3>
+          <span style="font-size: 0.88rem; color: #00D2FF; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;">
+            Co-Founder &amp; Head of Operations
+          </span>
+          <div style="font-size: 0.82rem; color: var(--text-muted); margin-top: 6px; line-height: 1.4;">
+            Platform Operations &bull; Creator Growth &bull; Global Outreach
+          </div>
+          <div style="margin-top: 14px; display: inline-flex; gap: 8px; align-items: center; background: rgba(0, 210, 255, 0.1); border: 1px solid rgba(0, 210, 255, 0.3); border-radius: 20px; padding: 4px 14px; font-size: 0.78rem; color: #00D2FF; font-weight: 600;">
+            <span>★</span> Strategic Growth &bull; Community Alliances
+          </div>
+        </div>
+
+        <div class="founder-story">
+          <div class="founder-quote" style="border-left: 3px solid #00D2FF; padding-left: 18px; margin-left: 0;">
+            Empowering the next generation of filmmakers requires more than technology — it requires building an ecosystem where storytellers and audiences connect globally without friction.
+          </div>
+          <p>
+            As Co-Founder, <strong>P Shashank</strong> leads Cinemora's operational expansion, filmmaker relations, and strategic growth. He is dedicated to creating seamless pathways for emerging directors, student cinematographers, and innovative AI filmmakers to gain worldwide visibility and connect with passionate audiences.
+          </p>
+          <p>
+            Working in close synergy with the core engineering vision, he drives festival partnerships, filmmaker onboarding, and community initiatives — ensuring Cinemora stands as the premier global platform for creator-owned cinematic distribution.
+          </p>
+
+          <div class="founder-stats">
+            <div class="f-stat">
+              <h3 style="color: #00D2FF;">Global</h3>
+              <p>Filmmaker Network</p>
+            </div>
+            <div class="f-stat">
+              <h3 style="color: #00D2FF;">24 / 7</h3>
+              <p>Creator Support</p>
+            </div>
+            <div class="f-stat">
+              <h3 style="color: #00D2FF;">Open</h3>
+              <p>Independent Access</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. Download CTA Section with QR Code -->
+  <section id="download" class="download-cta-section">
+    <div class="container">
+      <div class="download-box">
+        <div class="section-badge blue">Direct Android Installation</div>
+        <h2 style="font-size: clamp(2rem, 3.5vw, 2.8rem); font-weight: 800; margin-bottom: 12px; letter-spacing: -0.02em;">
+          Experience Cinemora on Your Device
+        </h2>
+        
+        <!-- Live Verified Download Counter Badge -->
+        <div class="download-counter-badge">
+          <span class="live-pulse-dot"></span>
+          <span>Community Traction: <strong class="live-download-count">15</strong> Downloads &bull; Growing Organically</span>
+        </div>
+
+        <p style="font-size: 1.05rem; color: var(--text-silver); max-width: 600px; margin-bottom: 24px;">
+          Download the official Cinemora APK directly to your smartphone. Enjoy 120 FPS gestures, decentralized Google Drive playback, and pure cinema.
+        </p>
+
+        <!-- Direct Download Button with Tracked Class -->
+        <a href="Cinemora.apk" download="Cinemora.apk" class="btn btn-primary btn-lg btn-download-apk" style="margin-bottom: 20px;">
+          <span>&#128229;</span> Download Cinemora APK (v1.2.1)
+        </a>
+
+        <!-- Dynamic Mobile QR Code updated with Direct Download Link -->
+        <div class="qr-code-wrapper">
+          <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&amp;data=https%3A%2F%2Fcinemora-in.netlify.app%2FCinemora.apk" alt="Cinemora APK Download QR Code">
+        </div>
+        <div class="qr-caption">Scan with your smartphone camera for instant APK download</div>
+
+        <div style="font-size: 0.8rem; color: var(--text-muted); display: flex; flex-wrap: wrap; justify-content: center; gap: 16px;">
+          <span>Version: 1.2.1 (Release)</span>
+          <span>&bull;</span>
+          <span>29 MB Lightweight</span>
+          <span>&bull;</span>
+          <span>Android 8.0+ Required</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <img src="assets/horizontal_logo.png" alt="Cinemora" style="height: 36px; width: auto; margin-bottom: 12px;">
+          <p>
+            Where your film deserves a screen. The premier independent cinema platform for independent creators, AI animators, and film buffs.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h5>Platform</h5>
+          <ul>
+            <li><a href="competition.html" style="color: #00D2FF; font-weight: 700;">🏆 Competition 2026</a></li>
+            <li><a href="#player">Cinema Player</a></li>
+            <li><a href="#experience">App Experience</a></li>
+            <li><a href="#shareables">Premiere Passes</a></li>
+            <li><a href="#innovations">Drive Stream Engine</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h5>Community</h5>
+          <ul>
+            <li><a href="competition.html">Competition Rules</a></li>
+            <li><a href="https://drive.google.com/file/d/1L1LNfOL8dSp7VTa465JbHnlR_A6s6O9R/view?usp=sharing" target="_blank">Download Brochure</a></li>
+            <li><a href="#founder">Founders &amp; Leadership</a></li>
+            <li><a href="javascript:void(0)" onclick="openModal('guidelines')">Creator Standards</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h5>Get Cinemora</h5>
+          <p style="font-size: 0.825rem; color: var(--text-silver); margin-bottom: 14px;">
+            Install the official application for Android devices with instant drive streaming.
+          </p>
+          <a href="Cinemora.apk" download="Cinemora.apk" class="btn btn-outline-blue btn-sm btn-download-apk">
+            Get APK File
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>
+          &copy; 2026 Cinemora Platform. All rights reserved. Where your film deserves a screen.
+        </div>
+        <div style="display:flex; gap:16px; flex-wrap:wrap;">
+          <a href="terms.html" style="color: var(--text-muted); text-decoration: none;">Terms &amp; Conditions</a>
+          <a href="privacy.html" style="color: var(--text-muted); text-decoration: none;">Privacy Policy</a>
+          <a href="delete-account.html" style="color: var(--text-muted); text-decoration: none;">Delete Account</a>
+          <a href="javascript:void(0)" onclick="openModal('guidelines')" style="color: var(--text-muted); text-decoration: none;">Community Guidelines</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal Dialog (Guidelines) -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="modalTitle">Creator Guidelines</h3>
+        <button class="modal-close-btn" id="modalCloseBtn" aria-label="Close dialog">&times;</button>
+      </div>
+      <div class="modal-body" id="modalContent">
+        <!-- Injected via app.js -->
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-primary btn-sm" id="modalOkBtn">I Understand</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- JavaScript -->
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CineMora — Account & Data Deletion Request</title>
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://cinemora-in.netlify.app/delete-account.html">
+  <link rel="icon" type="image/png" href="assets/cinemora_icon.png">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #090B10;
+      --surface: #121622;
+      --surface-border: #1E2638;
+      --gold: #FFC000;
+      --cyan: #00F0FF;
+      --red: #FF3B30;
+      --text: #F1F5F9;
+      --text-muted: #94A3B8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      line-height: 1.6;
+      padding: 40px 20px;
+    }
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--surface-border);
+      border-radius: 16px;
+      padding: 36px;
+    }
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 24px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--surface-border);
+    }
+    .header img {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+    }
+    h1 { font-size: 24px; font-weight: 800; color: #fff; }
+    h2 { font-size: 18px; font-weight: 700; color: var(--gold); margin: 24px 0 12px; }
+    p, li { color: var(--text-muted); font-size: 14px; margin-bottom: 12px; }
+    ul { padding-left: 20px; margin-bottom: 16px; }
+    li { margin-bottom: 8px; }
+    .badge {
+      display: inline-block;
+      background: rgba(255, 59, 48, 0.15);
+      color: var(--red);
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      margin-bottom: 16px;
+    }
+    .box {
+      background: rgba(0, 0, 0, 0.35);
+      border-left: 3px solid var(--cyan);
+      padding: 16px;
+      border-radius: 8px;
+      margin: 16px 0;
+    }
+    .box p { margin: 0; color: var(--text); }
+    .btn {
+      display: inline-block;
+      background: var(--gold);
+      color: #000;
+      font-weight: 700;
+      text-decoration: none;
+      padding: 12px 24px;
+      border-radius: 10px;
+      margin-top: 16px;
+      transition: opacity 0.2s;
+    }
+    .btn:hover { opacity: 0.9; }
+    .footer {
+      margin-top: 36px;
+      padding-top: 20px;
+      border-top: 1px solid var(--surface-border);
+      font-size: 12px;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    a { color: var(--cyan); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <img src="assets/cinemora_icon.png" alt="CineMora Icon">
+      <div>
+        <h1>CineMora Account & Data Deletion</h1>
+        <p style="margin:0; font-size:12px;">Privacy & Account Control</p>
+      </div>
+    </div>
+
+    <div class="badge">Permanent Deletion Notice</div>
+
+    <p>At CineMora, we empower users with full control over their personal data. You have the right to request the permanent deletion of your account, authentication credentials, and all associated personal records at any time.</p>
+
+    <h2>Method 1: Instant In-App Deletion (Recommended)</h2>
+    <div class="box">
+      <p><strong>Steps to delete your account inside the CineMora App:</strong></p>
+      <ol style="padding-left: 20px; margin-top: 10px; color: var(--text-muted); font-size: 14px;">
+        <li>Open the <strong>CineMora</strong> app on your Android or iOS device.</li>
+        <li>Tap the <strong>Profile</strong> icon in the bottom navigation bar.</li>
+        <li>Tap the <strong>Settings</strong> gear icon (top right corner).</li>
+        <li>Scroll down and tap <strong>Delete Account</strong> (marked in red).</li>
+        <li>Read the confirmation warning and tap <strong>"Yes, Delete My Account"</strong>.</li>
+      </ol>
+      <p style="margin-top: 10px; font-size: 13px; color: var(--cyan);">Your account will be instantly deleted from Firebase Authentication and Firestore.</p>
+    </div>
+
+    <h2>Method 2: External Web Deletion Request</h2>
+    <p>If you no longer have access to the CineMora application or wish to submit an external deletion request, you can email our support team:</p>
+
+    <div class="box" style="border-left-color: var(--gold);">
+      <p><strong>Send an email to:</strong> <a href="mailto:cineai257@gmail.com">cineai257@gmail.com</a></p>
+      <p style="margin-top: 8px;"><strong>Subject Line:</strong> CineMora Account Deletion Request - [Your Registered Email]</p>
+      <p style="margin-top: 8px;"><strong>Include:</strong> Your registered email address and display name. Requests are processed within 48 business hours upon verification.</p>
+    </div>
+
+    <h2>What Data is Deleted?</h2>
+    <ul>
+      <li><strong>Firebase Authentication Record:</strong> Email address, login credentials, encrypted password hash, and unique Auth UID are permanently purged.</li>
+      <li><strong>User Profile:</strong> Display name, profile avatar, biography, genre preferences, and age records are erased.</li>
+      <li><strong>Interaction History:</strong> Private watch history, likes, and personal comments are deleted.</li>
+    </ul>
+
+    <h2>What Data is Retained?</h2>
+    <p>In accordance with standard platform integrity and record-keeping requirements:</p>
+    <ul>
+      <li><strong>Submitted Film Works:</strong> Any creative film submissions that have entered public exhibition will have all personal account metadata anonymized. Licensing records are preserved in accordance with the signed Filmmaker Agreement.</li>
+      <li><strong>Security & Anti-Abuse Logs:</strong> Fraud prevention, IP rate limits, and DMCA notice records are retained for statutory dispute resolution for a period of up to 180 days.</li>
+    </ul>
+
+    <h2>Help & Support Contact</h2>
+    <p>If you have any questions regarding your account or data deletion, reach out to us:</p>
+    <ul>
+      <li><strong>Email:</strong> <a href="mailto:cineai257@gmail.com">cineai257@gmail.com</a></li>
+      <li><strong>Platform:</strong> CineMora Streaming & Creator Platform</li>
+    </ul>
+
+    <div class="footer">
+      <div>&copy; 2026 CineMora. All rights reserved.</div>
+      <div>
+        <a href="index.html">Home</a> &bull;
+        <a href="terms.html">Terms</a> &bull;
+        <a href="privacy.html">Privacy Policy</a>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
