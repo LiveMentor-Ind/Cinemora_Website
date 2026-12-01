@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Cinemora | Where Your Film Deserves a Screen - Global Independent & AI Cinema</title>
   <meta name="description" content="Cinemora is the premier cinema ecosystem for independent and AI filmmakers. 100% free streaming powered by decentralized Google Drive, 120 FPS gestures, and digital collectible passes.">
   <link rel="icon" type="image/png" href="assets/favicon.png">
@@ -137,6 +137,9 @@
       </ul>
 
       <div class="nav-actions">
+        <a href="https://cinemora-hdstream.netlify.app" target="_blank" rel="noopener noreferrer" class="btn btn-outline-blue btn-sm nav-watch-btn">
+          <span>&#9654;</span> Watch Web
+        </a>
         <a href="Cinemora.apk" download="Cinemora.apk" class="btn btn-primary btn-sm btn-download-apk">
           <span>&#8595;</span> Download APK
         </a>
@@ -158,6 +161,9 @@
   <header class="hero-section">
     <div class="container hero-grid">
       <div class="hero-content">
+        <div id="deviceAdaptivePill" class="device-adaptive-pill">
+          <span>&#128241;</span> Adaptive Cinema Experience &bull; Detecting Device…
+        </div>
         <div class="hero-slogan-pill">
           <span>&#9889;</span> Global Independent Cinema &bull; 100% Free For All
         </div>
@@ -169,12 +175,12 @@
           The next-generation cinema ecosystem engineered for independent creators, AI animators, and film buffs. Stream high-bitrate productions straight from Google Drive with zero hosting fees, 120 FPS gesture controls, and hardware DRM protection.
         </p>
 
-        <div class="hero-cta-group">
-          <a href="Cinemora.apk" download="Cinemora.apk" class="btn btn-primary btn-lg btn-download-apk">
+        <div class="hero-cta-group" id="heroCtaGroup">
+          <a id="heroApkBtn" href="Cinemora.apk" download="Cinemora.apk" class="btn btn-primary btn-lg btn-download-apk">
             <span>&#128229;</span> Download Cinemora APK
           </a>
-          <a href="#player" class="btn btn-secondary btn-lg">
-            <span>&#127916;</span> See Cinema Player
+          <a id="heroWatchBtn" href="https://cinemora-hdstream.netlify.app" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-lg">
+            <span>&#9654;</span> Watch Online Now
           </a>
           <a href="competition.html" class="btn btn-outline-blue btn-lg btn-pulse">
             <span>&#127942;</span> Competition 2026
@@ -242,6 +248,33 @@
               Scan with phone to open Google Form
             </div>
           </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Live Dynamic Streaming Catalog Section (Synced in Real-Time from Cloud Database) -->
+  <section id="liveNow" class="live-catalog-section">
+    <div class="container">
+      <div class="live-catalog-header">
+        <div>
+          <div class="section-badge blue"><span class="live-pulse-dot" style="margin-right:4px;"></span> Live Streaming Catalog</div>
+          <h2 class="section-title" style="margin-bottom:8px;">Now Playing on Cinemora</h2>
+          <p class="section-desc" style="margin-bottom:0;">
+            Synced directly from our live cloud platform — click any release to stream instantly in your browser or Android APK.
+          </p>
+        </div>
+        <div class="live-telemetry-pills">
+          <span class="telemetry-chip">Live Films: <strong id="liveFilmsCountVal">--</strong></span>
+          <span class="telemetry-chip">Total Views: <strong id="liveTotalViewsVal">--</strong></span>
+          <a href="https://cinemora-hdstream.netlify.app" target="_blank" rel="noopener noreferrer" class="btn btn-outline-blue btn-sm">Open Full Web Streamer &rarr;</a>
+        </div>
+      </div>
+
+      <div id="liveFilmsGrid" class="live-films-grid">
+        <div class="live-film-card" style="padding:18px; grid-column:span 2;">
+          <strong style="color:#fff;">Loading live releases…</strong>
+          <span style="font-size:0.8rem; color:var(--text-silver); margin-top:4px;">Syncing real-time catalog from Cinemora Cloud</span>
         </div>
       </div>
     </div>
@@ -789,9 +822,14 @@
         </p>
 
         <!-- Direct Download Button with Tracked Class -->
-        <a href="Cinemora.apk" download="Cinemora.apk" class="btn btn-primary btn-lg btn-download-apk" style="margin-bottom: 20px;">
-          <span>&#128229;</span> Download Cinemora APK (v1.2.1)
-        </a>
+        <div style="display:flex; flex-wrap:wrap; gap:12px; justify-content:center; margin-bottom:20px; width:100%;">
+          <a href="Cinemora.apk" download="Cinemora.apk" class="btn btn-primary btn-lg btn-download-apk">
+            <span>&#128229;</span> Download Cinemora APK (<span id="portalVersionText">v1.2.1</span>)
+          </a>
+          <a href="https://cinemora-hdstream.netlify.app" target="_blank" rel="noopener noreferrer" class="btn btn-outline-blue btn-lg">
+            <span>&#9654;</span> Watch Online (All Devices)
+          </a>
+        </div>
 
         <!-- Dynamic Mobile QR Code updated with Direct Download Link -->
         <div class="qr-code-wrapper">
@@ -881,6 +919,13 @@
         <button class="btn btn-primary btn-sm" id="modalOkBtn">I Understand</button>
       </div>
     </div>
+  </div>
+
+  <!-- Mobile Sticky Bottom Quick-Action Dock (Phones <= 768px) -->
+  <div class="mobile-action-dock" aria-label="Quick Actions">
+    <a href="Cinemora.apk" download="Cinemora.apk" class="btn btn-primary btn-download-apk">&#8595; Get APK</a>
+    <a href="https://cinemora-hdstream.netlify.app" target="_blank" rel="noopener noreferrer" class="btn btn-outline-blue">&#9654; Watch Web</a>
+    <a href="competition.html" class="btn btn-secondary dock-comp-btn">&#127942; 2026</a>
   </div>
 
   <!-- JavaScript -->

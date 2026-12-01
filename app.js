@@ -425,5 +425,166 @@ document.addEventListener("DOMContentLoaded", () => {
       updateDownloadDisplays(currentDownloads);
     });
   });
+
+  // 9. Multi-Device Adaptive Detection & Dynamic Layout Profile
+  function applyDeviceAdaptiveProfile() {
+    const w = window.innerWidth;
+    const ua = navigator.userAgent || "";
+    const isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    const isAndroid = /Android/i.test(ua);
+    const deviceType = w <= 640 ? "phone" : w <= 1024 ? "tablet" : "desktop";
+    const osType = isIOS ? "ios" : isAndroid ? "android" : "desktop";
+
+    document.documentElement.dataset.device = deviceType;
+    document.documentElement.dataset.os = osType;
+
+    const pill = document.getElementById("deviceAdaptivePill");
+    if (pill) {
+      if (deviceType === "phone" && osType === "android") {
+        pill.innerHTML = "<span>&#128241;</span> Android Phone Mode &bull; Direct APK + Mobile Streaming Ready";
+      } else if (osType === "ios") {
+        pill.innerHTML = "<span>&#128241;</span> iPhone / iPad Mode &bull; Instant Web Cinema (No Install Needed)";
+      } else if (deviceType === "tablet") {
+        pill.innerHTML = "<span>&#128187;</span> Tablet Adaptive Layout &bull; Multi-Column Cinema View";
+      } else if (deviceType === "phone") {
+        pill.innerHTML = "<span>&#128241;</span> Mobile Adaptive Layout &bull; Fast One-Thumb View";
+      } else {
+        pill.innerHTML = "<span>&#128421;</span> Desktop Widescreen Mode &bull; Web Streamer + QR Sync";
+      }
+    }
+
+    // On iOS devices, prioritize Web Cinema Streaming as primary action since APKs are Android-only
+    const heroApk = document.getElementById("heroApkBtn");
+    const heroWatch = document.getElementById("heroWatchBtn");
+    if (heroApk && heroWatch) {
+      if (isIOS) {
+        heroWatch.className = "btn btn-primary btn-lg";
+        heroApk.className = "btn btn-secondary btn-lg btn-download-apk";
+      } else {
+        heroApk.className = "btn btn-primary btn-lg btn-download-apk";
+        heroWatch.className = "btn btn-secondary btn-lg";
+      }
+    }
+  }
+
+  applyDeviceAdaptiveProfile();
+  window.addEventListener("resize", applyDeviceAdaptiveProfile);
+
+  // 10. Dynamic Cloud Firestore Sync (Live Streaming Films & Update Version)
+  const STREAM_HOST = "https://cinemora-hdstream.netlify.app";
+  const FIRESTORE_BASE = "https://firestore.googleapis.com/v1/projects/cineai-cinema/databases/(default)/documents";
+
+  function escHtml(str) {
+    return String(str ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function formatCompact(n) {
+    const v = Number(n || 0);
+    if (v >= 1_000_000) return (v / 1_000_000).toFixed(1).replace(/\.0$/, "") + "M";
+    if (v >= 1_000) return (v / 1_000).toFixed(1).replace(/\.0$/, "") + "K";
+    return String(v);
+  }
+
+  function formatDur(sec) {
+    const s = Math.max(0, Number(sec || 0));
+    const m = Math.floor(s / 60);
+    const r = Math.floor(s % 60);
+    return m + "m " + String(r).padStart(2, "0") + "s";
+  }
+
+  async function syncDynamicPortalData() {
+    const grid = document.getElementById("liveFilmsGrid");
+    const countEl = document.getElementById("liveFilmsCountVal");
+    const viewsEl = document.getElementById("liveTotalViewsVal");
+    const verEl = document.getElementById("portalVersionText");
+
+    try {
+      const updRes = await fetch(`${FIRESTORE_BASE}/app_config/update_broadcast`);
+      if (updRes.ok) {
+        const updDoc = await updRes.json();
+        const f = updDoc.fields || {};
+        const vName = f.versionName?.stringValue;
+        if (vName && verEl) verEl.textContent = vName;
+      }
+    } catch (_) {}
+
+    if (!grid) return;
+
+    try {
+      const res = await fetch(`${FIRESTORE_BASE}/films?pageSize=100`);
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      const json = await res.json();
+      const docs = Array.isArray(json.documents) ? json.documents : [];
+
+      const approved = [];
+      let totalViews = 0;
+
+      for (const d of docs) {
+        const f = d.fields || {};
+        const status = f.status?.stringValue || "PENDING";
+        const restricted = f.isRestricted?.booleanValue === true;
+        if (status !== "APPROVED" || restricted) continue;
+
+        const docId = (d.name || "").split("/").pop();
+        const views = Number(f.viewsCount?.integerValue ?? f.viewsCount?.doubleValue ?? 0);
+        const dur = Number(f.durationSeconds?.integerValue ?? f.durationSeconds?.doubleValue ?? 0);
+        const createdAt = Number(f.createdAt?.integerValue ?? f.createdAt?.doubleValue ?? 0);
+        totalViews += views;
+
+        approved.push({
+          id: docId,
+          title: f.title?.stringValue || "Untitled",
+          creatorName: f.creatorName?.stringValue || "Cinemora Creator",
+          genre: f.genre?.stringValue || "Cinema",
+          rating: f.contentRating?.stringValue || "U/A 13+",
+          views,
+          dur,
+          createdAt,
+        });
+      }
+
+      approved.sort((a, b) => (b.views - a.views) || (b.createdAt - a.createdAt));
+
+      if (countEl) countEl.textContent = String(approved.length);
+      if (viewsEl) viewsEl.textContent = formatCompact(totalViews);
+
+      const topList = approved.slice(0, 10);
+      if (topList.length === 0) {
+        grid.innerHTML = `<div class="live-film-card" style="padding:18px; grid-column:span 2;"><strong style="color:#fff;">Catalog Syncing</strong><span style="font-size:0.82rem; color:var(--text-silver); margin-top:4px;">Visit ${STREAM_HOST} to stream live indie films.</span></div>`;
+        return;
+      }
+
+      grid.innerHTML = topList
+        .map((film) => {
+          const posterSrc = `${STREAM_HOST}/stream?f=${encodeURIComponent(film.id)}&kind=img&w=420`;
+          const watchHref = `${STREAM_HOST}/?film=${encodeURIComponent(film.id)}`;
+          return `
+            <a href="${watchHref}" target="_blank" rel="noopener noreferrer" class="live-film-card">
+              <div class="live-film-poster-wrap">
+                <img src="${posterSrc}" alt="${escHtml(film.title)}" loading="lazy" referrerpolicy="no-referrer">
+                <div class="live-film-badge-top">
+                  <span class="live-film-pill accent">${escHtml(film.rating)}</span>
+                  <span class="live-film-pill">${formatDur(film.dur)}</span>
+                </div>
+              </div>
+              <div class="live-film-meta">
+                <div class="live-film-title">${escHtml(film.title)}</div>
+                <div class="live-film-sub">${escHtml(film.creatorName)} &bull; ${formatCompact(film.views)} views</div>
+              </div>
+            </a>
+          `;
+        })
+        .join("");
+    } catch (_) {
+      grid.innerHTML = `<a href="${STREAM_HOST}" target="_blank" rel="noopener noreferrer" class="btn btn-outline-blue">Open Live Web Streamer &rarr;</a>`;
+    }
+  }
+
+  syncDynamicPortalData();
 });
 
