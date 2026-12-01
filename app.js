@@ -404,25 +404,48 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // 8. Dynamic Download Counter with LocalStorage Persistence (Base: 15)
-  const baseDownloadCount = 15;
+  // 8. Global Real-Time Download Counter (Base: 35, synced via /api/downloads across all users)
+  const baseDownloadCount = 35;
   const storedCount = parseInt(localStorage.getItem("cinemora_download_count"), 10);
   let currentDownloads = (!isNaN(storedCount) && storedCount >= baseDownloadCount) ? storedCount : baseDownloadCount;
 
   function updateDownloadDisplays(count) {
+    const safeVal = Math.max(baseDownloadCount, Number(count) || baseDownloadCount);
     document.querySelectorAll(".live-download-count").forEach(el => {
-      el.textContent = count;
+      el.textContent = safeVal;
     });
   }
 
   updateDownloadDisplays(currentDownloads);
 
-  // Increment counter whenever user clicks any download link or button
+  // Sync live worldwide count on load
+  fetch("/api/downloads", { method: "GET", cache: "no-store" })
+    .then(r => (r.ok ? r.json() : null))
+    .then(d => {
+      if (d && Number.isFinite(Number(d.downloads))) {
+        currentDownloads = Math.max(baseDownloadCount, Number(d.downloads));
+        localStorage.setItem("cinemora_download_count", currentDownloads);
+        updateDownloadDisplays(currentDownloads);
+      }
+    })
+    .catch(() => {});
+
+  // Increment global worldwide count whenever any visitor clicks Download APK
   document.querySelectorAll('a[href*="Cinemora.apk"], .btn-download-apk').forEach(link => {
     link.addEventListener("click", () => {
       currentDownloads += 1;
       localStorage.setItem("cinemora_download_count", currentDownloads);
       updateDownloadDisplays(currentDownloads);
+      fetch("/api/downloads", { method: "POST", keepalive: true })
+        .then(r => (r.ok ? r.json() : null))
+        .then(d => {
+          if (d && Number.isFinite(Number(d.downloads))) {
+            currentDownloads = Math.max(currentDownloads, Number(d.downloads));
+            localStorage.setItem("cinemora_download_count", currentDownloads);
+            updateDownloadDisplays(currentDownloads);
+          }
+        })
+        .catch(() => {});
     });
   });
 
