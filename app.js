@@ -463,17 +463,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const pill = document.getElementById("deviceAdaptivePill");
     if (pill) {
-      if (deviceType === "phone" && osType === "android") {
-        pill.innerHTML = "<span>&#128241;</span> Android Phone Mode &bull; Direct APK + Mobile Streaming Ready";
-      } else if (osType === "ios") {
-        pill.innerHTML = "<span>&#128241;</span> iPhone / iPad Mode &bull; Instant Web Cinema (No Install Needed)";
-      } else if (deviceType === "tablet") {
-        pill.innerHTML = "<span>&#128187;</span> Tablet Adaptive Layout &bull; Multi-Column Cinema View";
-      } else if (deviceType === "phone") {
-        pill.innerHTML = "<span>&#128241;</span> Mobile Adaptive Layout &bull; Fast One-Thumb View";
-      } else {
-        pill.innerHTML = "<span>&#128421;</span> Desktop Widescreen Mode &bull; Web Streamer + QR Sync";
-      }
+      pill.style.display = "none";
     }
 
     // On iOS devices, prioritize Web Cinema Streaming as primary action since APKs are Android-only
